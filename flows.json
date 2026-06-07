@@ -1,0 +1,754 @@
+[
+    {
+        "id": "66b6ac4ca2091539",
+        "type": "tab",
+        "label": "Flujo 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "cf8f3d378a3451d0",
+        "type": "tab",
+        "label": "Ejercicio IoT MQTT",
+        "disabled": false,
+        "info": "Sistema IoT con MQTTX - Temperatura y Humedad"
+    },
+    {
+        "id": "fb198f102160541d",
+        "type": "subflow",
+        "name": "Subflow 1",
+        "info": "",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "8188f9aa5017960d"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 320,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "8188f9aa5017960d",
+                        "port": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "69aa93566690bc4a",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "a6b027b1c6b25082",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "48ff61501ecac028",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "249733f8d83e8294",
+        "type": "ui-page",
+        "name": "Laboratorio 1",
+        "ui": "69aa93566690bc4a",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "48ff61501ecac028",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 4,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "a0978586afb4f073",
+        "type": "ui-page",
+        "name": "Proyecto-Markdown-1",
+        "ui": "69aa93566690bc4a",
+        "path": "/page10",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "48ff61501ecac028",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "5a03f9656c46a8e7",
+        "type": "ui-page",
+        "name": "Grupo20",
+        "ui": "69aa93566690bc4a",
+        "path": "/page30",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "48ff61501ecac028",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "728964776a4d3606",
+        "type": "ui-group",
+        "name": "Laboratori",
+        "page": "249733f8d83e8294",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "358caab50865a187",
+        "type": "ui-group",
+        "name": "Grupo 1",
+        "page": "a0978586afb4f073",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "a0a2183ef2261963",
+        "type": "ui-group",
+        "name": "Group Name",
+        "page": "5a03f9656c46a8e7",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "mqtt_broker_local",
+        "type": "mqtt-broker",
+        "name": "MQTT Broker Local",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "",
+        "usetls": false,
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": ""
+    },
+    {
+        "id": "ui_theme_default",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#1e1e2e",
+            "primary": "#89b4fa",
+            "bg": "#11111b",
+            "base": "#cdd6f4",
+            "disabled": "#313244"
+        },
+        "sizes": {
+            "maxWidth": "1200px",
+            "maxWidthMobile": "100%"
+        }
+    },
+    {
+        "id": "ui_page_principal",
+        "type": "ui-page",
+        "name": "Dashboard IoT",
+        "ui": "69aa93566690bc4a",
+        "path": "/dashboard",
+        "icon": "dashboard",
+        "layout": "grid",
+        "theme": "ui_theme_default",
+        "order": 2,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "ui_group_sensores",
+        "type": "ui-group",
+        "name": "Sensores",
+        "page": "ui_page_principal",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default"
+    },
+    {
+        "id": "ui_group_estado",
+        "type": "ui-group",
+        "name": "Estado y Alertas",
+        "page": "ui_page_principal",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default"
+    },
+    {
+        "id": "d5dd192c3ebfa40b",
+        "type": "mqtt-broker",
+        "name": "EMQX Broker",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "node_red_client",
+        "usetls": false,
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": ""
+    },
+    {
+        "id": "8188f9aa5017960d",
+        "type": "json",
+        "z": "fb198f102160541d",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 190,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6c6c30562be1951f",
+        "type": "debug",
+        "z": "66b6ac4ca2091539",
+        "name": "OpenWeather",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "5a32fe3f4656c581",
+        "type": "inject",
+        "z": "66b6ac4ca2091539",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 180,
+        "wires": [
+            [
+                "874964afdb2fdb48"
+            ]
+        ]
+    },
+    {
+        "id": "874964afdb2fdb48",
+        "type": "openweathermap",
+        "z": "66b6ac4ca2091539",
+        "name": "",
+        "wtype": "current",
+        "lon": "",
+        "lat": "",
+        "city": "Machala",
+        "country": "Ecuador",
+        "language": "es",
+        "x": 380,
+        "y": 180,
+        "wires": [
+            [
+                "6c6c30562be1951f"
+            ]
+        ]
+    },
+    {
+        "id": "e9cf5c11f3bbf2e0",
+        "type": "mqtt in",
+        "z": "cf8f3d378a3451d0",
+        "name": "📡 Sensor Data MQTT",
+        "topic": "iot/sensor/datos",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "d5dd192c3ebfa40b",
+        "nl": false,
+        "rap": true,
+        "inputs": 0,
+        "x": 140,
+        "y": 200,
+        "wires": [
+            [
+                "102dd8677aacae0f"
+            ]
+        ]
+    },
+    {
+        "id": "102dd8677aacae0f",
+        "type": "function",
+        "z": "cf8f3d378a3451d0",
+        "name": "⚙️ Procesar y validar",
+        "func": "// Procesar datos del sensor MQTT\nlet temperatura = msg.payload.temperatura || 25;\nlet humedad = msg.payload.humedad || 50;\n\n// Determinar estado de alerta\nlet alerta = false;\nlet mensaje = \"✅ Normal\";\nlet color_alerta = \"green\";\n\nif (temperatura > 30) {\n    alerta = true;\n    mensaje = \"⚠️ ALERTA CRÍTICA: Temperatura muy alta! >30°C\";\n    color_alerta = \"red\";\n} else if (temperatura < 18) {\n    alerta = true;\n    mensaje = \"❄️ ALERTA: Temperatura muy baja! <18°C\";\n    color_alerta = \"orange\";\n} else if (humedad > 80) {\n    alerta = true;\n    mensaje = \"💧 ALERTA: Humedad muy alta! >80%\";\n    color_alerta = \"blue\";\n} else if (humedad < 30) {\n    alerta = true;\n    mensaje = \"🏜️ ALERTA: Humedad muy baja! <30%\";\n    color_alerta = \"orange\";\n}\n\n// Preparar salida para Dashboard\nmsg.payload = {\n    temperatura: temperatura,\n    humedad: humedad,\n    alerta: alerta,\n    mensaje: mensaje,\n    color: color_alerta,\n    timestamp: new Date().toLocaleString('es-ES')\n};\n\n// Enviar también para el LED\nlet led_msg = {\n    payload: alerta ? \"red\" : \"green\",\n    topic: \"led/state\"\n};\n\nreturn [[msg, led_msg]];\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 200,
+        "wires": [
+            [
+                "8779529ca8c7a71e",
+                "45155989f349ae64",
+                "128786c6d99f07b1",
+                "84cdc863ad762b1b",
+                "69150579cd201179"
+            ]
+        ]
+    },
+    {
+        "id": "8779529ca8c7a71e",
+        "type": "ui-gauge",
+        "z": "cf8f3d378a3451d0",
+        "name": "Temperatura",
+        "group": "ui_group_sensores",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 6,
+        "height": 4,
+        "gtype": "gauge",
+        "title": "🌡️ TEMPERATURA",
+        "alwaysShowTitle": false,
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#d87a22",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "20",
+                "color": "#22d858",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "31",
+                "color": "#d8222b",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 50,
+        "sizeThickness": "",
+        "sizeGap": "",
+        "sizeKeyThickness": "",
+        "className": "",
+        "x": 600,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "45155989f349ae64",
+        "type": "ui-gauge",
+        "z": "cf8f3d378a3451d0",
+        "name": "Humedad",
+        "group": "ui_group_sensores",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 6,
+        "height": 4,
+        "gtype": "gauge",
+        "title": "💧 HUMEDAD",
+        "alwaysShowTitle": false,
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#53b82e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "81",
+                "color": "#1849aa",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 100,
+        "sizeThickness": "",
+        "sizeGap": "",
+        "sizeKeyThickness": "",
+        "className": "",
+        "x": 600,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "128786c6d99f07b1",
+        "type": "ui-text",
+        "z": "cf8f3d378a3451d0",
+        "group": "ui_group_estado",
+        "order": 1,
+        "width": 6,
+        "height": 3,
+        "name": "📊 Estado Sistema",
+        "label": "ESTADO DEL SISTEMA",
+        "format": "<div style='padding: 10px;'>\n<b>🕒 Última lectura:</b> {{msg.payload.timestamp}}<br>\n<b>📊 Estado:</b> <span style='color: {{msg.payload.alerta ? \"red\" : \"green\"}}; font-weight: bold;'>{{msg.payload.alerta ? '⚠️ ALERTA ACTIVADA' : '✅ SISTEMA NORMAL'}}</span><br>\n<b>💬 Mensaje:</b> <span style='color: {{msg.payload.color}};'>{{msg.payload.mensaje}}</span><br>\n<hr>\n<b>🌡️ Temperatura:</b> {{msg.payload.temperatura}}°C<br>\n<b>💧 Humedad:</b> {{msg.payload.humedad}}%\n</div>",
+        "layout": "html",
+        "x": 600,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "84cdc863ad762b1b",
+        "type": "ui-led",
+        "z": "cf8f3d378a3451d0",
+        "name": "🔴 LED Alarma",
+        "group": "ui_group_estado",
+        "order": 2,
+        "width": 4,
+        "height": 2,
+        "label": "ESTADO LED",
+        "x": 600,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "69150579cd201179",
+        "type": "debug",
+        "z": "cf8f3d378a3451d0",
+        "name": "🐛 Debug Console",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 870,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "55c2f4ab525f94e2",
+        "type": "inject",
+        "z": "cf8f3d378a3451d0",
+        "name": "🎲 Simular Sensor (Cada 5s)",
+        "props": [
+            {
+                "p": "payload",
+                "v": "{\"temperatura\":25,\"humedad\":50}",
+                "vt": "json"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 200,
+        "y": 80,
+        "wires": [
+            [
+                "d9b302a6eecd9a03"
+            ]
+        ]
+    },
+    {
+        "id": "d9b302a6eecd9a03",
+        "type": "function",
+        "z": "cf8f3d378a3451d0",
+        "name": "🎲 Generar datos aleatorios",
+        "func": "// Simular sensor IoT con valores realistas\nlet temp = Math.floor(Math.random() * (35 - 15 + 1) + 15);\nlet hum = Math.floor(Math.random() * (90 - 20 + 1) + 20);\n\nmsg.payload = {\n    temperatura: temp,\n    humedad: hum\n};\n\nnode.warn(`📤 Simulador envió: Temp=${temp}°C, Hum=${hum}%`);\n\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 40,
+        "wires": [
+            [
+                "4ec4a984916f1c76"
+            ]
+        ]
+    },
+    {
+        "id": "4ec4a984916f1c76",
+        "type": "mqtt out",
+        "z": "cf8f3d378a3451d0",
+        "name": "📤 Publicar MQTT",
+        "topic": "iot/sensor/datos",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "d5dd192c3ebfa40b",
+        "x": 910,
+        "y": 60,
+        "wires": []
+    }
+]
