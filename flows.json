@@ -8,11 +8,20 @@
         "env": []
     },
     {
-        "id": "cf8f3d378a3451d0",
+        "id": "b2569034b643176f",
         "type": "tab",
-        "label": "Ejercicio IoT MQTT",
+        "label": "Flujo 3",
         "disabled": false,
-        "info": "Sistema IoT con MQTTX - Temperatura y Humedad"
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b6bc303ba58c5bf8",
+        "type": "tab",
+        "label": "Flujo 5",
+        "disabled": false,
+        "info": "",
+        "env": []
     },
     {
         "id": "fb198f102160541d",
@@ -427,6 +436,34 @@
         "willPayload": ""
     },
     {
+        "id": "dashboard_tab",
+        "type": "ui_tab",
+        "name": "🏠 Cliente REST - Monitoreo Energético",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "cliente_group",
+        "type": "ui_group",
+        "name": "🎮 PANEL DE CONTROL",
+        "tab": "dashboard_tab",
+        "order": 1,
+        "disp": true,
+        "width": 3,
+        "collapse": false
+    },
+    {
+        "id": "display_group",
+        "type": "ui_group",
+        "name": "📊 RESULTADOS",
+        "tab": "dashboard_tab",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false
+    },
+    {
         "id": "8188f9aa5017960d",
         "type": "json",
         "z": "fb198f102160541d",
@@ -506,249 +543,334 @@
         ]
     },
     {
-        "id": "e9cf5c11f3bbf2e0",
-        "type": "mqtt in",
-        "z": "cf8f3d378a3451d0",
-        "name": "📡 Sensor Data MQTT",
-        "topic": "iot/sensor/datos",
-        "qos": "1",
-        "datatype": "json",
-        "broker": "d5dd192c3ebfa40b",
-        "nl": false,
-        "rap": true,
-        "inputs": 0,
-        "x": 140,
+        "id": "http_in_consumo",
+        "type": "http in",
+        "z": "b2569034b643176f",
+        "name": "API Consumo Energético",
+        "url": "/API/6toA/SteevenPillacela/consumo",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 170,
         "y": 200,
         "wires": [
             [
-                "102dd8677aacae0f"
+                "func_generar_consumo"
             ]
         ]
     },
     {
-        "id": "102dd8677aacae0f",
+        "id": "func_generar_consumo",
         "type": "function",
-        "z": "cf8f3d378a3451d0",
-        "name": "⚙️ Procesar y validar",
-        "func": "// Procesar datos del sensor MQTT\nlet temperatura = msg.payload.temperatura || 25;\nlet humedad = msg.payload.humedad || 50;\n\n// Determinar estado de alerta\nlet alerta = false;\nlet mensaje = \"✅ Normal\";\nlet color_alerta = \"green\";\n\nif (temperatura > 30) {\n    alerta = true;\n    mensaje = \"⚠️ ALERTA CRÍTICA: Temperatura muy alta! >30°C\";\n    color_alerta = \"red\";\n} else if (temperatura < 18) {\n    alerta = true;\n    mensaje = \"❄️ ALERTA: Temperatura muy baja! <18°C\";\n    color_alerta = \"orange\";\n} else if (humedad > 80) {\n    alerta = true;\n    mensaje = \"💧 ALERTA: Humedad muy alta! >80%\";\n    color_alerta = \"blue\";\n} else if (humedad < 30) {\n    alerta = true;\n    mensaje = \"🏜️ ALERTA: Humedad muy baja! <30%\";\n    color_alerta = \"orange\";\n}\n\n// Preparar salida para Dashboard\nmsg.payload = {\n    temperatura: temperatura,\n    humedad: humedad,\n    alerta: alerta,\n    mensaje: mensaje,\n    color: color_alerta,\n    timestamp: new Date().toLocaleString('es-ES')\n};\n\n// Enviar también para el LED\nlet led_msg = {\n    payload: alerta ? \"red\" : \"green\",\n    topic: \"led/state\"\n};\n\nreturn [[msg, led_msg]];\n",
+        "z": "b2569034b643176f",
+        "name": "Generar consumo dinámico (1-15 kWh)",
+        "func": "// 📌 COMENTARIO: Este nodo genera un valor aleatorio de consumo energético\n// Rango: 1.0 a 15.0 kWh (un decimal)\n\nlet consumo = (Math.random() * 14 + 1).toFixed(1);\n\n// Crear respuesta JSON\nmsg.payload = {\n    sistema: \"Monitoreo Energético\",\n    consumo_kwh: parseFloat(consumo),\n    unidad: \"kWh\",\n    timestamp: new Date().toLocaleTimeString('es-ES')\n};\n\n// Agregar cabeceras HTTP\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\n// Log para debug\nnode.log(`📊 Consumo generado: ${consumo} kWh`);\n\nreturn msg;",
         "outputs": 1,
         "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 380,
-        "y": 200,
+        "x": 470,
+        "y": 160,
         "wires": [
             [
-                "8779529ca8c7a71e",
-                "45155989f349ae64",
-                "128786c6d99f07b1",
-                "84cdc863ad762b1b",
-                "69150579cd201179"
+                "http_response_consumo"
             ]
         ]
     },
     {
-        "id": "8779529ca8c7a71e",
-        "type": "ui-gauge",
-        "z": "cf8f3d378a3451d0",
-        "name": "Temperatura",
-        "group": "ui_group_sensores",
-        "order": 1,
-        "value": "payload",
-        "valueType": "msg",
-        "width": 6,
-        "height": 4,
-        "gtype": "gauge",
-        "title": "🌡️ TEMPERATURA",
-        "alwaysShowTitle": false,
-        "units": "°C",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#d87a22",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "20",
-                "color": "#22d858",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "31",
-                "color": "#d8222b",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": 50,
-        "sizeThickness": "",
-        "sizeGap": "",
-        "sizeKeyThickness": "",
-        "className": "",
-        "x": 600,
-        "y": 120,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "45155989f349ae64",
-        "type": "ui-gauge",
-        "z": "cf8f3d378a3451d0",
-        "name": "Humedad",
-        "group": "ui_group_sensores",
-        "order": 2,
-        "value": "payload",
-        "valueType": "msg",
-        "width": 6,
-        "height": 4,
-        "gtype": "gauge",
-        "title": "💧 HUMEDAD",
-        "alwaysShowTitle": false,
-        "units": "%",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#53b82e",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "81",
-                "color": "#1849aa",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": 100,
-        "sizeThickness": "",
-        "sizeGap": "",
-        "sizeKeyThickness": "",
-        "className": "",
-        "x": 600,
+        "id": "http_response_consumo",
+        "type": "http response",
+        "z": "b2569034b643176f",
+        "name": "Enviar respuesta consumo",
+        "statusCode": "200",
+        "headers": {},
+        "x": 730,
         "y": 200,
+        "wires": []
+    },
+    {
+        "id": "http_in_ubicacion",
+        "type": "http in",
+        "z": "b2569034b643176f",
+        "name": "API Ubicación Laboratorio",
+        "url": "/API/6toA/SteevenPillacela/ubicacion",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 170,
+        "y": 300,
         "wires": [
-            []
+            [
+                "func_responder_ubicacion"
+            ]
         ]
     },
     {
-        "id": "128786c6d99f07b1",
-        "type": "ui-text",
-        "z": "cf8f3d378a3451d0",
-        "group": "ui_group_estado",
-        "order": 1,
-        "width": 6,
-        "height": 3,
-        "name": "📊 Estado Sistema",
-        "label": "ESTADO DEL SISTEMA",
-        "format": "<div style='padding: 10px;'>\n<b>🕒 Última lectura:</b> {{msg.payload.timestamp}}<br>\n<b>📊 Estado:</b> <span style='color: {{msg.payload.alerta ? \"red\" : \"green\"}}; font-weight: bold;'>{{msg.payload.alerta ? '⚠️ ALERTA ACTIVADA' : '✅ SISTEMA NORMAL'}}</span><br>\n<b>💬 Mensaje:</b> <span style='color: {{msg.payload.color}};'>{{msg.payload.mensaje}}</span><br>\n<hr>\n<b>🌡️ Temperatura:</b> {{msg.payload.temperatura}}°C<br>\n<b>💧 Humedad:</b> {{msg.payload.humedad}}%\n</div>",
-        "layout": "html",
-        "x": 600,
-        "y": 280,
+        "id": "func_responder_ubicacion",
+        "type": "function",
+        "z": "b2569034b643176f",
+        "name": "Responder ubicación fija",
+        "func": "// 📌 COMENTARIO: Este nodo devuelve la ubicación del laboratorio\n\nmsg.payload = {\n    laboratorio: \"Laboratorio de Redes y Computación\",\n    bloque: \"Bloque de Ingeniería - 3er piso\",\n    edificio: \"Facultad de Ciencias\",\n    codigo: \"LAB-6A-01\"\n};\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 500,
+        "y": 260,
+        "wires": [
+            [
+                "http_response_ubicacion"
+            ]
+        ]
+    },
+    {
+        "id": "http_response_ubicacion",
+        "type": "http response",
+        "z": "b2569034b643176f",
+        "name": "Enviar respuesta ubicación",
+        "statusCode": "200",
+        "headers": {},
+        "x": 690,
+        "y": 320,
         "wires": []
     },
     {
-        "id": "84cdc863ad762b1b",
-        "type": "ui-led",
-        "z": "cf8f3d378a3451d0",
-        "name": "🔴 LED Alarma",
-        "group": "ui_group_estado",
-        "order": 2,
-        "width": 4,
-        "height": 2,
-        "label": "ESTADO LED",
-        "x": 600,
-        "y": 360,
-        "wires": []
-    },
-    {
-        "id": "69150579cd201179",
+        "id": "debug_servidor",
         "type": "debug",
-        "z": "cf8f3d378a3451d0",
-        "name": "🐛 Debug Console",
-        "active": false,
+        "z": "b2569034b643176f",
+        "name": "Log del servidor",
+        "active": true,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
         "complete": "payload",
-        "targetType": "msg",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 870,
+        "x": 490,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "http_in_root",
+        "type": "http in",
+        "z": "b2569034b643176f",
+        "name": "Raíz API",
+        "url": "/API/6toA/Dixys",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 170,
+        "y": 400,
+        "wires": [
+            [
+                "func_info_api"
+            ]
+        ]
+    },
+    {
+        "id": "func_info_api",
+        "type": "function",
+        "z": "b2569034b643176f",
+        "name": "Info endpoints disponibles",
+        "func": "msg.payload = {\n    api: \"Monitoreo Energético - 6to B\",\n    endpoints: {\n        consumo: \"/API/6toA/SteevenPillacela/consumo\",\n        ubicacion: \"/API/6toB/Dixys/ubicacion\"\n    },\n    metodos: [\"GET\"],\n    descripcion: \"Servidor REST para consulta de consumo energético y ubicación\"\n};\nmsg.headers = {\"Content-Type\": \"application/json\"};\nreturn msg;",
+        "outputs": 1,
+        "x": 440,
+        "y": 420,
+        "wires": [
+            [
+                "http_response_root"
+            ]
+        ]
+    },
+    {
+        "id": "http_response_root",
+        "type": "http response",
+        "z": "b2569034b643176f",
+        "name": "Respuesta raíz",
+        "statusCode": "200",
+        "headers": {},
+        "x": 790,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "63e9d1090eb4628d",
+        "type": "ui_button",
+        "z": "b6bc303ba58c5bf8",
+        "name": "Botón 1 - Consumo",
+        "group": "cliente_group",
+        "order": 1,
+        "width": 3,
+        "height": 2,
+        "label": "🔌 Consultar Consumo Energético",
+        "tooltip": "Haz clic para consultar el consumo en kWh",
+        "color": "#2196f3",
+        "bgcolor": "#1565c0",
+        "icon": "flash_on",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "",
+        "x": 170,
+        "y": 120,
+        "wires": [
+            [
+                "5d7029070b30b732"
+            ]
+        ]
+    },
+    {
+        "id": "5d7029070b30b732",
+        "type": "http request",
+        "z": "b6bc303ba58c5bf8",
+        "name": "GET /consumo",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": false,
+        "url": "http://localhost:1880/API/6toA/SteevenPillacela/consumo",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "authType": "",
+        "x": 410,
+        "y": 120,
+        "wires": [
+            [
+                "07bee1a4ac6d0cba",
+                "117ccd49dee603e4"
+            ]
+        ]
+    },
+    {
+        "id": "07bee1a4ac6d0cba",
+        "type": "function",
+        "z": "b6bc303ba58c5bf8",
+        "name": "Procesar respuesta consumo",
+        "func": "// 📌 COMENTARIO: Procesa la respuesta del servidor y la prepara para dashboard\n\nif (msg.payload) {\n    // Mostrar en la UI (texto en dashboard)\n    let texto = `⚡ CONSUMO ENERGÉTICO ⚡\\n\\n` +\n                `📊 Sistema: ${msg.payload.sistema}\\n` +\n                `🔋 Consumo: ${msg.payload.consumo_kwh} ${msg.payload.unidad}\\n` +\n                `⏰ Hora: ${msg.payload.timestamp || new Date().toLocaleTimeString()}\\n\\n` +\n                `💡 Rango normal: 1.0 - 15.0 kWh`;\n    \n    let msg_text = {\n        payload: texto,\n        topic: \"consumo\"\n    };\n    \n    return msg_text;\n}\n\nreturn null;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 710,
+        "y": 120,
+        "wires": [
+            [
+                "04370054c75b4e53"
+            ]
+        ]
+    },
+    {
+        "id": "117ccd49dee603e4",
+        "type": "debug",
+        "z": "b6bc303ba58c5bf8",
+        "name": "DEBUG 1 - Consumo kWh",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "x": 570,
         "y": 200,
         "wires": []
     },
     {
-        "id": "55c2f4ab525f94e2",
-        "type": "inject",
-        "z": "cf8f3d378a3451d0",
-        "name": "🎲 Simular Sensor (Cada 5s)",
-        "props": [
-            {
-                "p": "payload",
-                "v": "{\"temperatura\":25,\"humedad\":50}",
-                "vt": "json"
-            }
-        ],
-        "repeat": "5",
-        "crontab": "",
-        "once": true,
-        "onceDelay": 0.1,
+        "id": "45e913ad41f78153",
+        "type": "ui_button",
+        "z": "b6bc303ba58c5bf8",
+        "name": "Botón 2 - Ubicación",
+        "group": "cliente_group",
+        "order": 2,
+        "width": 3,
+        "height": 2,
+        "label": "📍 Consultar Ubicación del Laboratorio",
+        "tooltip": "Haz clic para consultar la ubicación",
+        "color": "#4caf50",
+        "bgcolor": "#2e7d32",
+        "icon": "place",
+        "payload": "",
+        "payloadType": "str",
         "topic": "",
-        "x": 200,
-        "y": 80,
+        "x": 170,
+        "y": 320,
         "wires": [
             [
-                "d9b302a6eecd9a03"
+                "321be17f277f964b"
             ]
         ]
     },
     {
-        "id": "d9b302a6eecd9a03",
+        "id": "321be17f277f964b",
+        "type": "http request",
+        "z": "b6bc303ba58c5bf8",
+        "name": "GET /ubicacion",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": false,
+        "url": "http://localhost:1880/API/6toA/SteevenPillacela/ubicacion",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "authType": "",
+        "x": 390,
+        "y": 300,
+        "wires": [
+            [
+                "83aa884ede5d2d60",
+                "cdac178ee7810d91"
+            ]
+        ]
+    },
+    {
+        "id": "83aa884ede5d2d60",
         "type": "function",
-        "z": "cf8f3d378a3451d0",
-        "name": "🎲 Generar datos aleatorios",
-        "func": "// Simular sensor IoT con valores realistas\nlet temp = Math.floor(Math.random() * (35 - 15 + 1) + 15);\nlet hum = Math.floor(Math.random() * (90 - 20 + 1) + 20);\n\nmsg.payload = {\n    temperatura: temp,\n    humedad: hum\n};\n\nnode.warn(`📤 Simulador envió: Temp=${temp}°C, Hum=${hum}%`);\n\nreturn msg;\n",
+        "z": "b6bc303ba58c5bf8",
+        "name": "Procesar respuesta ubicación",
+        "func": "// 📌 COMENTARIO: Procesa la respuesta de ubicación del servidor\n\nif (msg.payload) {\n    let texto = `📍 UBICACIÓN DEL LABORATORIO 📍\\n\\n` +\n                `🏫 Laboratorio: ${msg.payload.laboratorio}\\n` +\n                `🏢 Bloque: ${msg.payload.bloque}\\n` +\n                `📐 Edificio: ${msg.payload.edificio}\\n` +\n                `🔢 Código: ${msg.payload.codigo}\\n` +\n                `⏰ Consulta: ${new Date().toLocaleString('es-ES')}`;\n    \n    let msg_text = {\n        payload: texto,\n        topic: \"ubicacion\"\n    };\n    \n    return msg_text;\n}\n\nreturn null;",
         "outputs": 1,
         "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 540,
-        "y": 40,
+        "x": 680,
+        "y": 280,
         "wires": [
             [
-                "4ec4a984916f1c76"
+                "2877f2f8453e811c"
             ]
         ]
     },
     {
-        "id": "4ec4a984916f1c76",
-        "type": "mqtt out",
-        "z": "cf8f3d378a3451d0",
-        "name": "📤 Publicar MQTT",
-        "topic": "iot/sensor/datos",
-        "qos": "1",
-        "retain": "false",
-        "respTopic": "",
-        "contentType": "",
-        "userProps": "",
-        "correl": "",
-        "expiry": "",
-        "broker": "d5dd192c3ebfa40b",
-        "x": 910,
-        "y": 60,
+        "id": "cdac178ee7810d91",
+        "type": "debug",
+        "z": "b6bc303ba58c5bf8",
+        "name": "DEBUG 2 - Laboratorio y Bloque",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "x": 500,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "04370054c75b4e53",
+        "type": "ui_text",
+        "z": "b6bc303ba58c5bf8",
+        "group": "display_group",
+        "order": 1,
+        "width": 6,
+        "height": 3,
+        "name": "Display Consumo",
+        "label": "⚡ RESULTADO CONSUMO ENERGÉTICO",
+        "format": "<div style='background: #e3f2fd; padding: 15px; border-radius: 10px; border-left: 5px solid #2196f3; font-family: monospace; font-size: 14px; white-space: pre-line;'>{{msg.payload}}</div>",
+        "layout": "row-center",
+        "x": 1000,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "2877f2f8453e811c",
+        "type": "ui_text",
+        "z": "b6bc303ba58c5bf8",
+        "group": "display_group",
+        "order": 2,
+        "width": 6,
+        "height": 3,
+        "name": "Display Ubicación",
+        "label": "📍 RESULTADO UBICACIÓN",
+        "format": "<div style='background: #e8f5e9; padding: 15px; border-radius: 10px; border-left: 5px solid #4caf50; font-family: monospace; font-size: 14px; white-space: pre-line;'>{{msg.payload}}</div>",
+        "layout": "row-center",
+        "x": 900,
+        "y": 360,
         "wires": []
     }
 ]
