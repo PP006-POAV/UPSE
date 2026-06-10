@@ -1,13 +1,5 @@
 [
     {
-        "id": "66b6ac4ca2091539",
-        "type": "tab",
-        "label": "Flujo 2",
-        "disabled": false,
-        "info": "",
-        "env": []
-    },
-    {
         "id": "b2569034b643176f",
         "type": "tab",
         "label": "Flujo 3",
@@ -22,6 +14,21 @@
         "disabled": false,
         "info": "",
         "env": []
+    },
+    {
+        "id": "9571c3f474d87ac2",
+        "type": "tab",
+        "label": "Flujo 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "8a3e2d1c4b5f6a7e8d9c0b1a",
+        "type": "tab",
+        "label": "MQTT Monitor Casa",
+        "disabled": false,
+        "info": "Dashboard con 4 contenedores separados"
     },
     {
         "id": "fb198f102160541d",
@@ -464,6 +471,71 @@
         "collapse": false
     },
     {
+        "id": "mqtt_broker",
+        "type": "mqtt-broker",
+        "name": "EMQX Broker",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "nodered_mqtt_demo_v5",
+        "usetls": false,
+        "protocolVersion": "5",
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "sessionExpiry": ""
+    },
+    {
+        "id": "grupo_temperatura",
+        "type": "ui_group",
+        "name": "🌡️ TEMPERATURA",
+        "tab": "dashboard_tab",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false
+    },
+    {
+        "id": "grupo_humedad",
+        "type": "ui_group",
+        "name": "💧 HUMEDAD",
+        "tab": "dashboard_tab",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false
+    },
+    {
+        "id": "grupo_grafico",
+        "type": "ui_group",
+        "name": "📈 HISTÓRICO DE SENSORES",
+        "tab": "dashboard_tab",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false
+    },
+    {
+        "id": "grupo_info",
+        "type": "ui_group",
+        "name": "ℹ️ ESTADO DEL AMBIENTE",
+        "tab": "dashboard_tab",
+        "order": 4,
+        "disp": true,
+        "width": 6,
+        "collapse": false
+    },
+    {
         "id": "8188f9aa5017960d",
         "type": "json",
         "z": "fb198f102160541d",
@@ -475,71 +547,6 @@
         "y": 80,
         "wires": [
             []
-        ]
-    },
-    {
-        "id": "6c6c30562be1951f",
-        "type": "debug",
-        "z": "66b6ac4ca2091539",
-        "name": "OpenWeather",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "payload",
-        "targetType": "msg",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 640,
-        "y": 180,
-        "wires": []
-    },
-    {
-        "id": "5a32fe3f4656c581",
-        "type": "inject",
-        "z": "66b6ac4ca2091539",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 140,
-        "y": 180,
-        "wires": [
-            [
-                "874964afdb2fdb48"
-            ]
-        ]
-    },
-    {
-        "id": "874964afdb2fdb48",
-        "type": "openweathermap",
-        "z": "66b6ac4ca2091539",
-        "name": "",
-        "wtype": "current",
-        "lon": "",
-        "lat": "",
-        "city": "Machala",
-        "country": "Ecuador",
-        "language": "es",
-        "x": 380,
-        "y": 180,
-        "wires": [
-            [
-                "6c6c30562be1951f"
-            ]
         ]
     },
     {
@@ -871,6 +878,222 @@
         "layout": "row-center",
         "x": 900,
         "y": 360,
+        "wires": []
+    },
+    {
+        "id": "inject_timer",
+        "type": "inject",
+        "z": "8a3e2d1c4b5f6a7e8d9c0b1a",
+        "name": "Timer 3s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "3",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "x": 120,
+        "y": 100,
+        "wires": [
+            [
+                "func_generate_data"
+            ]
+        ]
+    },
+    {
+        "id": "func_generate_data",
+        "type": "function",
+        "z": "8a3e2d1c4b5f6a7e8d9c0b1a",
+        "name": "Generar datos sensor",
+        "func": "let temp = (Math.random() * 17 + 18).toFixed(1);\nlet hum = (Math.random() * 45 + 40).toFixed(0);\n\nlet tempEstado = temp > 30 ? \"ALTA\" : (temp < 20 ? \"BAJA\" : \"NORMAL\");\nlet humEstado = hum > 75 ? \"ALTA\" : (hum < 45 ? \"BAJA\" : \"NORMAL\");\n\nlet tempColor = temp > 30 ? \"🔴\" : (temp < 20 ? \"🟡\" : \"🟢\");\nlet humColor = hum > 75 ? \"🔴\" : (hum < 45 ? \"🟡\" : \"🟢\");\n\nmsg.payload = {\n    device: \"sensor_casa_01\",\n    temperatura: parseFloat(temp),\n    humedad: parseInt(hum),\n    tempEstado: tempEstado,\n    humEstado: humEstado,\n    tempColor: tempColor,\n    humColor: humColor,\n    timestamp: Date.now(),\n    timestamp_str: new Date().toLocaleTimeString('es-ES'),\n    fecha: new Date().toLocaleDateString('es-ES')\n};\nnode.status({fill:\"blue\",shape:\"dot\",text:`T:${temp}°C H:${hum}%`});\nreturn msg;",
+        "outputs": 1,
+        "x": 360,
+        "y": 80,
+        "wires": [
+            [
+                "mqtt_publisher",
+                "debug_data"
+            ]
+        ]
+    },
+    {
+        "id": "debug_data",
+        "type": "debug",
+        "z": "8a3e2d1c4b5f6a7e8d9c0b1a",
+        "name": "Debug datos",
+        "active": false,
+        "x": 510,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "mqtt_publisher",
+        "type": "mqtt out",
+        "z": "8a3e2d1c4b5f6a7e8d9c0b1a",
+        "name": "MQTT Publicar",
+        "topic": "casa/sensor1",
+        "qos": "1",
+        "retain": false,
+        "broker": "mqtt_broker",
+        "x": 760,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "mqtt_subscriber",
+        "type": "mqtt in",
+        "z": "8a3e2d1c4b5f6a7e8d9c0b1a",
+        "name": "MQTT Suscribir",
+        "topic": "casa/sensor1",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "mqtt_broker",
+        "inputs": 0,
+        "x": 120,
+        "y": 280,
+        "wires": [
+            [
+                "func_process_dashboard"
+            ]
+        ]
+    },
+    {
+        "id": "func_process_dashboard",
+        "type": "function",
+        "z": "8a3e2d1c4b5f6a7e8d9c0b1a",
+        "name": "Preparar para dashboard",
+        "func": "let msg_temp = { payload: msg.payload.temperatura };\nlet msg_hum = { payload: msg.payload.humedad };\nlet msg_chart = {\n    payload: [\n        { series: \"Temperatura\", value: msg.payload.temperatura, unit: \"°C\" },\n        { series: \"Humedad\", value: msg.payload.humedad, unit: \"%\" }\n    ]\n};\nlet msg_info = { payload: msg.payload };\nreturn [[msg_temp, msg_hum, msg_chart, msg_info]];",
+        "outputs": 1,
+        "x": 390,
+        "y": 340,
+        "wires": [
+            [
+                "dashboard_temp_gauge",
+                "dashboard_hum_gauge",
+                "dashboard_chart",
+                "func_info_text"
+            ]
+        ]
+    },
+    {
+        "id": "func_info_text",
+        "type": "function",
+        "z": "8a3e2d1c4b5f6a7e8d9c0b1a",
+        "name": "Formatear info",
+        "func": "let d = msg.payload;\nlet comfort = (d.temperatura >= 20 && d.temperatura <= 25 && d.humedad >= 40 && d.humedad <= 60) ? \"🟢 CONFORT ÓPTIMO\" : \"🟡 AJUSTAR CONDICIONES\";\nmsg.payload = `<div style='font-size:16px;'>\n📅 ${d.fecha} | 🕐 ${d.timestamp_str}<br>\n🌡️ <b>${d.temperatura}°C</b> ${d.tempColor} ${d.tempEstado}<br>\n💧 <b>${d.humedad}%</b> ${d.humColor} ${d.humEstado}<br>\n━━━━━━━━━━━━━━━━━━━━<br>\n${comfort}\n</div>`;\nreturn msg;",
+        "outputs": 1,
+        "x": 560,
+        "y": 540,
+        "wires": [
+            [
+                "dashboard_info"
+            ]
+        ]
+    },
+    {
+        "id": "dashboard_temp_gauge",
+        "type": "ui_gauge",
+        "z": "8a3e2d1c4b5f6a7e8d9c0b1a",
+        "name": "Temperatura",
+        "group": "grupo_temperatura",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "gtype": "gage",
+        "title": "🌡️ TEMPERATURA",
+        "label": "Grados Celsius",
+        "format": "{{value}} °C",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#f1c40f",
+            "#2ecc71",
+            "#e74c3c"
+        ],
+        "seg1": "20",
+        "seg2": "30",
+        "x": 590,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "dashboard_hum_gauge",
+        "type": "ui_gauge",
+        "z": "8a3e2d1c4b5f6a7e8d9c0b1a",
+        "name": "Humedad",
+        "group": "grupo_humedad",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "gtype": "gage",
+        "title": "💧 HUMEDAD",
+        "label": "Porcentaje",
+        "format": "{{value}} %",
+        "min": 0,
+        "max": 100,
+        "colors": [
+            "#f1c40f",
+            "#3498db",
+            "#e74c3c"
+        ],
+        "seg1": "40",
+        "seg2": "70",
+        "x": 740,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "dashboard_chart",
+        "type": "ui_chart",
+        "z": "8a3e2d1c4b5f6a7e8d9c0b1a",
+        "name": "Histórico",
+        "group": "grupo_grafico",
+        "order": 1,
+        "width": 6,
+        "height": 5,
+        "label": "Evolución Temporal (Últimos 5 minutos)",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "📊 Esperando datos...",
+        "dot": true,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": 5,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#e74c3c",
+            "#3498db"
+        ],
+        "outputs": 1,
+        "x": 840,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "dashboard_info",
+        "type": "ui_text",
+        "z": "8a3e2d1c4b5f6a7e8d9c0b1a",
+        "group": "grupo_info",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "name": "Información",
+        "label": "ℹ️ ESTADO DEL AMBIENTE",
+        "format": "<div style='background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 15px; text-align: center; font-family: Arial;'>{{msg.payload}}</div>",
+        "layout": "row-center",
+        "className": "",
+        "x": 790,
+        "y": 640,
         "wires": []
     }
 ]
